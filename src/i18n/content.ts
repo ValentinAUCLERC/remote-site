@@ -127,6 +127,7 @@ const fr = {
     title: 'Comme devant le PC',
     list: [
       'Son du PC, synchronisé avec l’image',
+      'Votre micro et votre webcam dans les visios du PC (Teams, Discord…) : caméra « Remote » sous Windows 11, micro via Steam ou VB-Cable',
       'Presse-papiers dans les deux sens, texte et images',
       'Écran virtuel à la définition du client, écrans du PC éteints si on veut',
       'Choix de l’écran à afficher quand le PC en a plusieurs',
@@ -279,6 +280,7 @@ const en: Content = {
     title: 'Like sitting at the PC',
     list: [
       'PC audio, in sync with the picture',
+      'Your mic and webcam in the PC’s video calls (Teams, Discord…): « Remote » camera on Windows 11, mic through Steam or VB-Cable',
       'Clipboard both ways, text and images',
       'Virtual display at the client’s resolution, PC screens off if you want',
       'Pick which screen to show when the PC has several',
