@@ -120,14 +120,14 @@ const fr = {
   facts: [
     { k: '8 ms', v: "de l'image du PC à l'écran, mesuré en réseau local" },
     { k: '0 port', v: 'à ouvrir sur la box : traversée de NAT, relais en secours' },
-    { k: 'HEVC · AV1', v: 'encodage NVENC, décodage matériel côté client' },
+    { k: 'HEVC · AV1', v: 'encodage NVENC, AMF ou Quick Sync, décodage matériel côté client' },
     { k: 'Chiffré', v: "QUIC (TLS 1.3) d'un appareil à l'autre ; le relais ne voit que du chiffré" },
   ],
   how: {
     title: 'Comment ça marche',
     steps: [
       { k: 'Capture', v: "L'image arrive de Windows (DXGI) dès qu'elle change, sans copie par le processeur." },
-      { k: 'Encodage', v: 'La carte NVIDIA encode en HEVC ou AV1, réglée pour la latence : pas d’images en attente.' },
+      { k: 'Encodage', v: 'La carte graphique encode en HEVC ou AV1 (NVENC, AMF ou Quick Sync), réglée pour la latence : pas d’images en attente.' },
       { k: 'Réseau', v: 'QUIC en datagrammes, avec correction d’erreurs : une perte ne fige pas l’image.' },
       { k: 'Décodage', v: 'Le client décode sur sa carte graphique et affiche aussitôt, sans attendre la synchro.' },
     ],
@@ -189,7 +189,7 @@ const fr = {
   install: {
     title: 'Installer',
     needs: [
-      { k: 'PC à partager', v: 'Windows 64 bits, carte NVIDIA (NVENC)' },
+      { k: 'PC à partager', v: 'Windows 64 bits, carte graphique NVIDIA (recommandée), AMD ou Intel' },
       { k: 'PC qui se connecte', v: 'Windows 64 bits, décodage HEVC matériel (la plupart des PC récents)' },
       { k: 'Ou un Mac', v: 'Apple silicon (M1 et suivants), macOS 13 ou plus récent ; il se connecte, il ne se partage pas' },
     ],
@@ -307,14 +307,14 @@ const en: Content = {
   facts: [
     { k: '8 ms', v: 'from the PC’s image to your screen, measured on a LAN' },
     { k: '0 ports', v: 'to open on the router: NAT traversal, relay as a fallback' },
-    { k: 'HEVC · AV1', v: 'NVENC encoding, hardware decoding on the client' },
+    { k: 'HEVC · AV1', v: 'NVENC, AMF or Quick Sync encoding, hardware decoding on the client' },
     { k: 'Encrypted', v: 'QUIC (TLS 1.3) from one device to the other; the relay only sees ciphertext' },
   ],
   how: {
     title: 'How it works',
     steps: [
       { k: 'Capture', v: 'Frames come from Windows (DXGI) as soon as they change, with no CPU copy.' },
-      { k: 'Encode', v: 'The NVIDIA card encodes HEVC or AV1, tuned for latency: no frames held back.' },
+      { k: 'Encode', v: 'The GPU encodes HEVC or AV1 (NVENC, AMF or Quick Sync), tuned for latency: no frames held back.' },
       { k: 'Network', v: 'QUIC datagrams with forward error correction: a lost packet does not freeze the picture.' },
       { k: 'Decode', v: 'The client decodes on its GPU and presents right away, without waiting for vsync.' },
     ],
@@ -376,7 +376,7 @@ const en: Content = {
   install: {
     title: 'Install',
     needs: [
-      { k: 'PC to share', v: '64-bit Windows, NVIDIA card (NVENC)' },
+      { k: 'PC to share', v: '64-bit Windows, NVIDIA (recommended), AMD or Intel GPU' },
       { k: 'Connecting PC', v: '64-bit Windows, hardware HEVC decoding (most recent PCs)' },
       { k: 'Or a Mac', v: 'Apple silicon (M1 and later), macOS 13 or newer; it connects, it cannot be shared' },
     ],
