@@ -2,6 +2,7 @@
 import { content, site, measure, type Lang } from '../i18n/content';
 import AppWindow from './AppWindow.astro';
 import InviteDemo from './InviteDemo.astro';
+import TogetherDemo from './TogetherDemo.astro';
 interface Props { lang: Lang }
 const t = content[Astro.props.lang];
 const m = measure;
@@ -15,6 +16,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   </a>
   <nav>
     <a href="#fonctionnement">{t.nav.how}</a>
+    <a href="#plusieurs">{t.nav.together}</a>
     <a href="#comptes">{t.nav.accounts}</a>
     <a href="#installer">{t.nav.install}</a>
     <a href="#depannage">{t.nav.help}</a>
@@ -82,6 +84,20 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     </div>
   </section>
 
+  <section class="wrap" id="plusieurs">
+    <h2>{t.together.title}</h2>
+    <p class="sec-lead">{t.together.lead}</p>
+    <div class="acc">
+      <div>
+        <dl class="points">
+          {t.together.items.map((x) => <div><dt>{x.k}</dt><dd>{x.v}</dd></div>)}
+        </dl>
+        <p class="noacc">{t.together.note}</p>
+      </div>
+      <TogetherDemo label={t.together.demoLabel} />
+    </div>
+  </section>
+
   <section class="wrap" id="comptes">
     <h2>{t.accounts.title}</h2>
     <p class="sec-lead">{t.accounts.lead}</p>
@@ -131,7 +147,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   .top { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 22px; padding-bottom: 22px; font-size: 14px; color: var(--t2); }
   .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--t1); font-weight: 600; font-size: 16px; text-decoration: none; }
   .brand svg { width: 22px; height: 22px; }
-  .top nav { display: flex; gap: 24px; }
+  .top nav { display: flex; gap: 22px; }
   .top nav a { text-decoration: none; }
   .top nav a:hover { color: var(--t1); }
   .top .lang { color: var(--t1); }

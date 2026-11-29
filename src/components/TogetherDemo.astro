@@ -1,0 +1,70 @@
+---
+// Plusieurs clients (v21, D82-D83) : l'écran du PC vu par tous, avec le curseur de chacun
+// dans sa couleur et son nom, puis la page « Partage et accès » du PC (une carte par
+// personne connectée). Illustration (role="img"), libellés de l'appli, données factices.
+import { app } from '../i18n/content';
+interface Props { label: string }
+const { label } = Astro.props;
+const g = app.together;
+const arrow = '<path d="M2 1.5v15.2l4.1-3.9 2.7 6.1 2.6-1.1-2.7-6h5.8z"/>';
+---
+<div class="demo" role="img" aria-label={label}>
+  <div class="screen">
+    <span class="win" style="left:7%;top:10%;width:56%;height:62%"><b></b><u style="width:46%"></u><u style="width:70%"></u><u style="width:34%"></u><u style="width:58%"></u></span>
+    <span class="win" style="left:52%;top:34%;width:40%;height:46%"><b></b><u style="width:60%"></u><u style="width:40%"></u></span>
+    <span class="cur" style={`left:38%;top:44%;--c:${g.clients[0].color}`}><svg viewBox="0 0 20 20" set:html={arrow} /><i>{g.cursors[0]}</i></span>
+    <span class="cur" style={`left:74%;top:60%;--c:${g.clients[1].color}`}><svg viewBox="0 0 20 20" set:html={arrow} /><i>{g.cursors[1]}</i></span>
+    <span class="taskbar"><i></i><i></i><i></i><i></i></span>
+  </div>
+  {g.clients.map((c) => (
+    <div class="card">
+      <div class="top">
+        <div class="who">
+          <div class="name"><span class="dot" style={`background:${c.color}`}></span>{c.name} {g.connected}</div>
+          {c.sub && <div class="sub">{c.sub}</div>}
+          <div class="sub">{c.addr}</div>
+        </div>
+        <span class="btn s">{g.kick}</span>
+      </div>
+      <div class="rights">
+        {g.rights.map((r, i) => <span class:list={['r', { off: !c.rights[i] }]}>{r}<span class:list={['sw', { off: !c.rights[i] }]}></span></span>)}
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .demo { display: grid; gap: 12px; font-size: 14px; line-height: 1.35; user-select: none; }
+  .screen {
+    position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden;
+    border: 1px solid #2a2b30; box-shadow: 0 16px 40px rgba(0, 0, 0, .35);
+    background: radial-gradient(120% 90% at 20% 10%, #24324a 0%, #151a24 55%, #101217 100%);
+  }
+  .win { position: absolute; background: #1b1d22; border: 1px solid #2c2e34; border-radius: 6px; overflow: hidden; padding-top: 14px; }
+  .win b { position: absolute; inset: 0 0 auto; height: 14px; background: #23252b; }
+  .win u { display: block; height: 5px; border-radius: 3px; margin: 7px 10px 0; background: #343740; }
+  .taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 9%; background: rgba(14, 15, 17, .85); display: flex; justify-content: center; align-items: center; gap: 6px; }
+  .taskbar i { width: 12px; height: 12px; border-radius: 3px; background: #3a3d45; }
+  .cur { position: absolute; display: flex; align-items: flex-start; gap: 2px; }
+  .cur svg { width: 18px; height: 18px; fill: var(--c); stroke: #fff; stroke-width: 1.3; stroke-linejoin: round; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5)); }
+  .cur i { font-style: normal; font-size: 12px; font-weight: 600; color: #fff; background: var(--c); border-radius: 5px; padding: 1px 6px; margin-top: 14px; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .top { display: flex; gap: 12px; align-items: flex-start; }
+  .who { min-width: 0; flex: 1; }
+  .name { font-size: 15.5px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .sub { font-size: 12.5px; color: var(--t2); margin-top: 3px; }
+  .btn { height: 34px; padding: 0 14px; border-radius: 8px; font-weight: 500; font-size: 13px; display: inline-flex; align-items: center; white-space: nowrap; flex: none; }
+  .btn.s { background: var(--raised); color: var(--t1); box-shadow: inset 0 0 0 1px #2c2d32; }
+  .rights { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .r { display: inline-flex; align-items: center; gap: 10px; }
+  .r.off { color: var(--t2); }
+  .sw { width: 36px; height: 20px; border-radius: 10px; background: var(--acc); position: relative; flex: none; }
+  .sw::after { content: ''; position: absolute; right: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--on-acc); }
+  .sw.off { background: #34363b; } .sw.off::after { left: 3px; right: auto; background: #8a8c92; }
+  @media (max-width: 420px) {
+    .card { padding: 14px; }
+    .top { flex-wrap: wrap; }
+    .cur i { font-size: 11px; }
+  }
+</style>

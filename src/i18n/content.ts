@@ -49,7 +49,7 @@ export const app = {
   localSub: 'code à 6 chiffres la première fois',
   localPc: { name: 'BUREAU-PAPA', ip: '192.168.50.31' },
   pair: 'Appairer',
-  status: { label: 'Ce PC', text: 'PORTABLE · dans le compte', id: '7f3a 91c2 … e04b', version: 'v10' },
+  status: { label: 'Ce PC', text: 'PORTABLE · dans le compte', id: '7f3a 91c2 … e04b', version: 'v21' },
   invite: {
     title: "Inviter quelqu'un sur Tour",
     who: 'Son pseudo Remote',
@@ -67,6 +67,18 @@ export const app = {
     summary: "Jusqu'au sam. 5 déc., 23:40 · annulable à tout moment",
     send: 'Inviter',
   },
+  // « Partage et accès » avec deux personnes connectées (v21), et la vue partagée avec les
+  // curseurs en couleur (D83). Couleurs = palette de l'appli (proto/src/palette.rs).
+  together: {
+    clients: [
+      { color: '#3b82f6', name: 'Portable de Léa', sub: 'Principal · décide de la définition et des écrans', addr: '192.168.1.24', rights: [true, true, false] },
+      { color: '#f97316', name: 'Pixel de Hugo', sub: '', addr: '192.168.1.31', rights: [true, false, false] },
+    ],
+    connected: 'est connecté',
+    rights: ['Clavier', 'Souris', 'Presse-papiers'],
+    kick: 'Déconnecter',
+    cursors: ['Léa', 'Hugo'],
+  },
   code: {
     title: 'Comparez ce code avec lucas',
     hint: "Lisez-le de vive voix. S'il diffère sur son écran, annulez l'invitation.",
@@ -80,22 +92,22 @@ const fr = {
   lang: 'fr',
   title: 'Remote · streaming de bureau basse latence',
   description:
-    "Retrouver le bureau et les jeux de son PC Windows depuis un autre PC ou un Mac, en réseau local ou par Internet, sans ouvrir de ports, avec un compte ou sans. Projet personnel, à la Parsec.",
-  nav: { how: 'Fonctionnement', accounts: 'Comptes', install: 'Installer', help: 'Dépannage', other: 'EN', otherHref: '/en/' },
+    "Retrouve le bureau et les jeux de ton PC Windows depuis un autre PC ou un Mac, en réseau local ou par Internet, sans ouvrir de ports, avec un compte ou sans, seul ou à plusieurs. Projet personnel, à la Parsec.",
+  nav: { how: 'Fonctionnement', together: 'À plusieurs', accounts: 'Comptes', install: 'Installer', help: 'Dépannage', other: 'EN', otherHref: '/en/' },
   hero: {
-    title: ['Son PC, ailleurs.', 'plus tard.'],
+    title: ['Ton PC, ailleurs.', 'plus tard.'],
     lead:
-      "Streaming de bureau et de jeu fait maison, à la Parsec. Tous vos PC dans une seule liste, joignables de partout sans ouvrir de ports. Chaque milliseconde est mesurée et affichée.",
+      "Streaming de bureau et de jeu fait maison, à la Parsec. Tous tes PC dans une seule liste, joignables de partout sans ouvrir de ports, et jusqu'à quatre personnes sur le même PC. Chaque milliseconde est mesurée et affichée.",
     cta: 'Télécharger pour Windows',
     ctaMac: 'Télécharger pour Mac',
-    macMeta: 'client, Apple silicon',
+    macMeta: 'client, Apple silicon · en retard, voir Dépannage',
     meta: 'gratuit · zip',
     soon: 'Téléchargement bientôt',
   },
   window: {
     label:
       "Fenêtre de l'appli Remote, page « Ordinateurs » : trois PC du compte (Tour en ligne, Salon en session, Atelier hors ligne), un PC partagé par lucas et un PC du réseau local à appairer.",
-    caption: "L'appli, page « Ordinateurs » : vos PC, ceux qu'un ami vous partage, et ceux du réseau local sans compte. Redessinée ici, données factices.",
+    caption: "L'appli, page « Ordinateurs » : tes PC, ceux qu'un ami te partage, et ceux du réseau local sans compte. Redessinée ici, données factices.",
   },
   hud: {
     format: 'HEVC 4:2:0 · 1920×1200 @ 60 Hz',
@@ -127,10 +139,10 @@ const fr = {
     title: 'Comme devant le PC',
     list: [
       'Son du PC, synchronisé avec l’image',
-      'Votre micro et votre webcam dans les visios du PC (Teams, Discord…) : caméra « Remote » sous Windows 11, micro via Steam ou VB-Cable',
+      'Ton micro et ta webcam dans les visios du PC (Teams, Discord…) : caméra « Remote » sous Windows 11, micro via Steam ou VB-Cable',
       'Presse-papiers dans les deux sens, texte et images',
       'Écran virtuel à la définition du client, écrans du PC éteints si on veut',
-      'Choix de l’écran à afficher quand le PC en a plusieurs',
+      'Choix de l’écran à afficher quand le PC en a plusieurs, ou passage à l’écran voisin en poussant la souris au bord, comme devant le PC (option)',
       'Fenêtres administrateur pilotables (service Windows)',
       'Reconnexion automatique après une coupure',
       'Mises à jour automatiques et signées : le client (Windows ou Mac) se met à la version du PC',
@@ -140,31 +152,31 @@ const fr = {
   accounts: {
     title: 'Comptes',
     lead:
-      "Un pseudo et un mot de passe, et vos PC vous suivent sur tous vos appareils. Le serveur de comptes sert à se retrouver ; ce sont vos PC qui décident qui entre.",
+      "Un pseudo et un mot de passe, et tes PC te suivent sur tous tes appareils. Le serveur de comptes sert à se retrouver ; ce sont tes PC qui décident qui entre.",
     items: [
       {
-        k: 'Vos PC, partout',
-        v: "Sur un autre PC Windows ou sur un Mac, pseudo et mot de passe : vos PC s'affichent dans « Ordinateurs », avec ceux qui sont en ligne. « Se connecter », sans adresse IP ni code.",
+        k: 'Tes PC, partout',
+        v: "Sur un autre PC Windows ou sur un Mac, pseudo et mot de passe : tes PC s'affichent dans « Ordinateurs », avec ceux qui sont en ligne. « Se connecter », sans adresse IP ni code.",
       },
       {
         k: 'Inviter un ami',
-        v: "Sur un de vos PC, pour 1 h, 1 jour, 7 jours ou 30 jours, s'il a lui aussi un compte Remote. Il regarde seulement, ou utilise aussi clavier et souris, avec ou sans copier-coller entre les PC. Annulable à tout moment : sa session est coupée dans la minute, et de toute façon à la fin de l'invitation.",
+        v: "Sur un de tes PC, pour 1 h, 1 jour, 7 jours ou 30 jours, s'il a lui aussi un compte Remote. Il regarde seulement, ou utilise aussi clavier et souris, avec ou sans copier-coller entre les PC. Annulable à tout moment : sa session est coupée dans la minute, et de toute façon à la fin de l'invitation.",
       },
       {
         k: 'Un code à comparer',
-        v: "En invitant, un code de six groupes de cinq chiffres s'affiche chez vous et chez votre ami. Lisez-le de vive voix : s'il diffère, quelqu'un s'est glissé entre vous.",
+        v: "En invitant, un code de six groupes de cinq chiffres s'affiche chez toi et chez ton ami. Lisez-le de vive voix : s'il diffère, quelqu'un s'est glissé entre vous.",
       },
       {
         k: 'Un serveur « zero-knowledge »',
-        v: "Votre mot de passe ne quitte pas l'appareil. Le serveur garde un coffre chiffré par ce mot de passe, qu'il ne sait pas ouvrir, la liste de vos appareils signée par votre compte, les invitations et l'heure du dernier signe de vie de vos PC. Pas d'email, et jamais vos écrans : le flux ne passe pas par lui.",
+        v: "Ton mot de passe ne quitte pas l'appareil. Le serveur garde un coffre chiffré par ce mot de passe, qu'il ne sait pas ouvrir, la liste de tes appareils signée par ton compte, les invitations et l'heure du dernier signe de vie de tes PC. Pas d'email, et jamais tes écrans : le flux ne passe pas par lui.",
       },
       {
-        k: 'Vos PC vérifient eux-mêmes',
-        v: "Chaque PC garde la liste signée de son compte et contrôle seul signatures, droits et dates. Le serveur ne peut pas y ajouter d'appareil : il n'a pas la clé qui signe. S'il tombe, vos appareils déjà dans le compte entrent toujours sur vos PC ; seuls les nouveaux appareils, les invitations et l'état « en ligne » attendent son retour.",
+        k: 'Tes PC vérifient eux-mêmes',
+        v: "Chaque PC garde la liste signée de son compte et contrôle seul signatures, droits et dates. Le serveur ne peut pas y ajouter d'appareil : il n'a pas la clé qui signe. S'il tombe, tes appareils déjà dans le compte entrent toujours sur tes PC ; seuls les nouveaux appareils, les invitations et l'état « en ligne » attendent son retour.",
       },
       {
         k: 'Clé de secours',
-        v: "Affichée une seule fois à la création du compte, en 8 groupes de 4 caractères. Mot de passe oublié : elle seule permet d'en choisir un nouveau. Personne d'autre ne peut récupérer le compte, pas même nous.",
+        v: "Affichée une seule fois à la création du compte, en 8 groupes de 4 caractères. Mot de passe oublié : elle seule permet d'en choisir un nouveau. Personne d'autre ne peut récupérer le compte, pas même moi.",
       },
     ],
     noAccount: {
@@ -188,24 +200,58 @@ const fr = {
       { k: 'Sur l’autre appareil', v: 'Avec le compte : le PC est dans « Ordinateurs », « Se connecter », de partout. Sans compte : sur le même réseau, « Appairer », puis le code à 6 chiffres affiché sur le PC partagé.' },
     ],
   },
+  together: {
+    title: 'À plusieurs',
+    lead:
+      "Une partie en coop, un film, quelqu'un qui regarde par-dessus ton épaule : jusqu'à quatre appareils sur le même PC en même temps, sans rien régler.",
+    items: [
+      {
+        k: 'Chacun son flux',
+        v: "Le deuxième entre directement, le PC affiche une notification. Le premier arrivé décide de la définition et des écrans ; chacun reçoit sa propre image, encodée pour lui.",
+      },
+      {
+        k: 'La souris des autres',
+        v: "Chacun voit le curseur des autres dans sa couleur, avec son nom. Il s'efface quand la souris ne bouge plus.",
+      },
+      {
+        k: 'Le PC garde la main',
+        v: "Une carte par personne dans « Partage et accès », et un sous-menu dans l'icône : couper son clavier, sa souris ou son presse-papiers pour la session, ou le déconnecter.",
+      },
+      {
+        k: 'PC occupé',
+        v: "Quatre personnes déjà là, ou le réglage « Plusieurs clients en même temps » coupé : le suivant voit « Ce PC est utilisé par … » et entre dès qu'une place se libère. Celui qui est connecté peut aussi lui « Laisser la place ».",
+      },
+    ],
+    note: "Le presse-papiers est partagé entre tous ceux qui y ont droit ; micro et webcam restent au premier arrivé.",
+    demoLabel:
+      "Deux vues de l'appli : l'écran du PC partagé avec deux curseurs, bleu pour Léa et orange pour Hugo, et la page « Partage et accès » avec une carte par personne connectée (Clavier, Souris, Presse-papiers, Déconnecter).",
+  },
   help: {
     title: 'Dépannage',
     items: [
       {
         q: '« Windows a protégé votre ordinateur »',
-        a: "L'exe n'est pas signé par un éditeur reconnu (un certificat coûte cher pour un projet perso). Cliquer « Informations complémentaires » puis « Exécuter quand même ».",
+        a: "L'exe n'est pas signé par un éditeur reconnu (un certificat coûte cher pour un projet perso). Clique « Informations complémentaires » puis « Exécuter quand même ».",
+      },
+      {
+        q: 'Quelqu’un est connecté à mon PC et je veux reprendre la main',
+        a: "Sur le PC, l'icône Remote près de l'horloge affiche qui est connecté : un sous-menu par personne pour couper son clavier, sa souris, son presse-papiers, ou le déconnecter. Les mêmes réglages sont dans « Partage et accès ». Pour n'accepter qu'une personne à la fois, coupe « Plusieurs clients en même temps » dans les réglages.",
       },
       {
         q: '« Appairage possible seulement depuis le même réseau »',
-        a: "Voulu, en mode sans compte : le premier appairage se fait sur place (ou depuis le même réseau Tailscale), pour qu'un inconnu sur Internet ne puisse pas tenter de codes. Ensuite, la connexion marche de partout. Avec un compte, pas d'appairage : vos PC sont déjà dans « Ordinateurs ».",
+        a: "Voulu, en mode sans compte : le premier appairage se fait sur place (ou depuis le même réseau Tailscale), pour qu'un inconnu sur Internet ne puisse pas tenter de codes. Ensuite, la connexion marche de partout. Avec un compte, pas d'appairage : tes PC sont déjà dans « Ordinateurs ».",
       },
       {
         q: 'Sur Mac : « Remote est endommagé » ou « ne peut pas être ouvert »',
         a: "L'appli n'est pas notariée par Apple (même raison que pour Windows). Une fois Remote dans Applications, dans le Terminal : xattr -dr com.apple.quarantine /Applications/Remote.app. Ensuite, il se met tout seul à la version du PC partagé à chaque connexion.",
       },
       {
+        q: 'Mac : « mettre à jour les deux »',
+        a: "Le client Mac téléchargeable est en retard : il ne se connecte pas aux PC en v18 ou plus récent (le protocole a changé et le nouveau client Mac n'a pas encore pu être construit). Il arrivera avec une prochaine version ; d'ici là, le Mac ne se connecte qu'à un PC resté en v16 ou avant.",
+      },
+      {
         q: 'Le PC n’apparaît pas dans « Ordinateurs »',
-        a: "Avec un compte : vérifier qu'il a bien été ajouté au compte, depuis « Partage et accès » sur le PC lui-même. Sans compte : vérifier que le service tourne (« Partage et accès » du PC partagé) et que les deux appareils sont sur le même réseau ; sinon, taper l'IP affichée dans « Partage et accès » dans le champ « Nom, IP ou identifiant ».",
+        a: "Avec un compte : vérifie qu'il a bien été ajouté au compte, depuis « Partage et accès » sur le PC lui-même. Sans compte : vérifie que le service tourne (« Partage et accès » du PC partagé) et que les deux appareils sont sur le même réseau ; sinon, tape l'IP affichée dans « Partage et accès » dans le champ « Nom, IP ou identifiant ».",
       },
       {
         q: 'En 4G, le panneau de stats affiche « via le relais »',
@@ -233,15 +279,15 @@ const en: Content = {
   lang: 'en',
   title: 'Remote · low-latency desktop streaming',
   description:
-    'Reach the desktop and games of your Windows PC from another PC or a Mac, on the local network or over the Internet, without opening ports, with an account or without. A personal project, Parsec-style.',
-  nav: { how: 'How it works', accounts: 'Accounts', install: 'Install', help: 'Troubleshooting', other: 'FR', otherHref: '/' },
+    'Reach the desktop and games of your Windows PC from another PC or a Mac, on the local network or over the Internet, without opening ports, with an account or without, alone or together. A personal project, Parsec-style.',
+  nav: { how: 'How it works', together: 'Together', accounts: 'Accounts', install: 'Install', help: 'Troubleshooting', other: 'FR', otherHref: '/' },
   hero: {
     title: ['Your PC, elsewhere.', 'later.'],
     lead:
-      'Home-made desktop and game streaming, Parsec-style. All your PCs in one list, reachable from anywhere without opening ports. Every millisecond is measured and shown.',
+      'Home-made desktop and game streaming, Parsec-style. All your PCs in one list, reachable from anywhere without opening ports, and up to four people on the same PC. Every millisecond is measured and shown.',
     cta: 'Download for Windows',
     ctaMac: 'Download for Mac',
-    macMeta: 'client, Apple silicon',
+    macMeta: 'client, Apple silicon · lagging behind, see Troubleshooting',
     meta: 'free · zip',
     soon: 'Download coming soon',
   },
@@ -283,7 +329,7 @@ const en: Content = {
       'Your mic and webcam in the PC’s video calls (Teams, Discord…): « Remote » camera on Windows 11, mic through Steam or VB-Cable',
       'Clipboard both ways, text and images',
       'Virtual display at the client’s resolution, PC screens off if you want',
-      'Pick which screen to show when the PC has several',
+      'Pick which screen to show when the PC has several, or move to the next one by pushing the mouse against the edge, like at the PC (option)',
       'Admin windows can be controlled (Windows service)',
       'Automatic reconnection after a drop',
       'Automatic, signed updates: the client (Windows or Mac) follows the PC’s version',
@@ -317,7 +363,7 @@ const en: Content = {
       },
       {
         k: 'Recovery key',
-        v: 'Shown once, when the account is created, as 8 groups of 4 characters. Forgot the password: only this key lets you set a new one. Nobody else can recover the account, not even us.',
+        v: 'Shown once, when the account is created, as 8 groups of 4 characters. Forgot the password: only this key lets you set a new one. Nobody else can recover the account, not even me.',
       },
     ],
     noAccount: {
@@ -341,6 +387,32 @@ const en: Content = {
       { k: 'On the other device', v: 'With the account: the PC is under “Ordinateurs”, “Se connecter”, from anywhere. Without one: on the same network, “Appairer”, then the 6-digit code shown on the shared PC.' },
     ],
   },
+  together: {
+    title: 'Together',
+    lead:
+      'A co-op game, a movie, someone looking over your shoulder: up to four devices on the same PC at once, nothing to set up.',
+    items: [
+      {
+        k: 'A stream each',
+        v: 'The second one gets straight in and the PC shows a notification. Whoever arrived first picks the resolution and the screens; each device gets its own picture, encoded for it.',
+      },
+      {
+        k: 'Everyone’s mouse',
+        v: 'Everyone sees the others’ cursors in their own colour, with their name. A cursor fades out when its mouse stops moving.',
+      },
+      {
+        k: 'The PC stays in charge',
+        v: 'One card per person under “Partage et accès”, and a submenu in the tray icon: turn off their keyboard, mouse or clipboard for the session, or disconnect them.',
+      },
+      {
+        k: 'PC busy',
+        v: 'Four people already in, or “Plusieurs clients en même temps” (several clients at once) turned off: the next one sees “Ce PC est utilisé par …” (this PC is used by …) and gets in as soon as a seat frees up. Whoever is connected can also “Laisser la place” (give up their seat).',
+      },
+    ],
+    note: 'The clipboard is shared between everyone allowed to use it; mic and webcam stay with whoever arrived first.',
+    demoLabel:
+      'Two app views (in French): the shared PC’s screen with two cursors, blue for Léa and orange for Hugo, and the “Partage et accès” page with one card per connected person (keyboard, mouse, clipboard, disconnect).',
+  },
   help: {
     title: 'Troubleshooting',
     items: [
@@ -349,12 +421,20 @@ const en: Content = {
         a: 'The exe is not signed by a known publisher (a certificate is expensive for a side project). Click “More info”, then “Run anyway”.',
       },
       {
+        q: 'Someone is connected to my PC and I want it back',
+        a: 'On the PC, the Remote icon next to the clock shows who is connected: one submenu per person to turn off their keyboard, mouse or clipboard, or disconnect them. The same settings are under “Partage et accès”. To accept only one person at a time, turn off “Plusieurs clients en même temps” in the settings.',
+      },
+      {
         q: '“Pairing only from the same network”',
         a: 'On purpose, without an account: the first pairing happens on site (or from the same Tailscale network), so a stranger on the Internet cannot try codes. After that, connecting works from anywhere. With an account there is no pairing: your PCs are already under “Ordinateurs”.',
       },
       {
         q: 'On a Mac: “Remote is damaged” or “cannot be opened”',
         a: 'The app is not notarized by Apple (same reason as on Windows). Once Remote is in Applications, run in Terminal: xattr -dr com.apple.quarantine /Applications/Remote.app. After that, it follows the shared PC’s version by itself at each connection.',
+      },
+      {
+        q: 'Mac: “mettre à jour les deux” (update both)',
+        a: 'The downloadable Mac client is lagging behind: it cannot connect to PCs on v18 or newer (the protocol changed and the new Mac client could not be built yet). It will come with a later release; until then, the Mac only connects to a PC still on v16 or older.',
       },
       {
         q: 'The PC does not show up under “Ordinateurs”',
